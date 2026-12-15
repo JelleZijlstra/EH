@@ -1,4 +1,4 @@
-<%- include header %>
+<%- include('header') %>
 <p>Many methods are called automatically by the EH engine. For example, the expression <tt>a + b</tt> is evaluated by calling the <tt>operator+</tt> method on <tt>a</tt>, with <tt>b</tt> as the argument, and <tt>!a</tt> is equivalent to <tt>a.operator!()</tt>. Similarly, the <tt>for-in</tt> loop calls the <tt>getIterator</tt> method of the object iterated over and <tt>if</tt> calls the <tt>toBool</tt> method of its condition.</p>
 
 <p>The below table lists all methods that may be called on arbitrary objects by the engine. Most are listed as being <em>side-effect-free</em> and <em>pure</em>: they are assumed to have no side effects and to return the same value when called repeatedly with the same arguments. These properties may be used in the future by the engine as an optimization. Currently only one such optimization is implemented: type-casting functions are not called when the object is already of the right type. For example, the <tt>echo</tt> function normally calls <tt>toString</tt> on its argument, but does not do so if the argument is already a String.</p>
@@ -23,4 +23,4 @@
 		</tr>
 	<% }); %>
 </table>
-<%- include footer %>
+<%- include('footer') %>

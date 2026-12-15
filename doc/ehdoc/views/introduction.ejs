@@ -1,4 +1,4 @@
-<%- include header.ejs %>
+<%- include('header.ejs') %>
 <h2>Hello world</h2>
 <p>Let's start with the obligatory "Hello World" example:</p>
 <pre class="brush: eh;">
@@ -28,11 +28,11 @@ p.print()
 
 <p>The following code snippet demonstrates a few aspects of EH syntax. The functions <tt>mul1</tt> through <tt>mul6</tt> are defined equivalently to multiply their arguments by 2.</p>
 <pre class="brush: eh;">
-<%- include ../../../test/mul2.eh %>
+<%- include('../../../test/mul2.eh') %>
 </pre>
 
 <p>To understand EH syntax and semantics, it is important to realize that virtually everything in EH is an operation on an object—even a variable assignment. Variables in the global scope are members of the global object, and local variables in a function are members of that function's <em>scope object</em> (which is accessible through the keyword <tt>scope</tt>). An object has a <em>parent</em>, representing the object within which the object was declared, which is used for scope resolution: when the interpreter encounters a variable, it first looks for members of that name in the current scope object, then moves to the current scope's parent scope, and so on to the global scope.</p>
 <p>A variable may be set with a statement like <tt>x = 1</tt>. If there is no existing variable of that name, a new variable in the local scope is created. However, if there is a variable named <tt>x</tt> in an enclosing scope, this will change the value of the enclosing variable. This can be avoided by explicitly declaring the variable as a member of the current scope, with a syntax like <tt>private x = 1</tt>. Variables are referred to by their names (e.g., <tt>y = x</tt>).</p>
 <p>Commands, which are used to interface with PHP, are now a somewhat detached part of the language. They are invoked with syntax like <tt>$find --name='name'</tt>&mdash;the <tt>$token</tt>, followed by the name of a command, followed by a sequence of parameters, similar to parameters taken by command-line programs.</p>
 
-<%- include footer.ejs %>
+<%- include('footer.ejs') %>

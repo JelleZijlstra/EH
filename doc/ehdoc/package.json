@@ -6,8 +6,7 @@
     "start": "node app"
   },
   "dependencies": {
-    "express": "3.0.5",
-    "ejs": "*",
-    "glob": "*"
+    "express": "4.22.3",
+    "ejs": "^3.1.10"
   }
 }
